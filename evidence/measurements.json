@@ -1,0 +1,490 @@
+{
+  "swapped": {
+    "ok": false,
+    "counts": {
+      "pairedPixels": 360,
+      "probesRead": 6,
+      "probesOutside": 0
+    },
+    "findings": [
+      {
+        "code": "PROBE",
+        "id": "port",
+        "source": [
+          5,
+          7
+        ],
+        "at": [
+          4,
+          5
+        ],
+        "expected": [
+          240,
+          255
+        ],
+        "actual": 0
+      },
+      {
+        "code": "PROBE",
+        "id": "port",
+        "source": [
+          10,
+          7
+        ],
+        "at": [
+          9,
+          5
+        ],
+        "expected": [
+          0,
+          8
+        ],
+        "actual": 255
+      },
+      {
+        "code": "PROBE",
+        "id": "starboard",
+        "source": [
+          5,
+          7
+        ],
+        "at": [
+          32,
+          5
+        ],
+        "expected": [
+          0,
+          8
+        ],
+        "actual": 255
+      },
+      {
+        "code": "PROBE",
+        "id": "starboard",
+        "source": [
+          10,
+          7
+        ],
+        "at": [
+          37,
+          5
+        ],
+        "expected": [
+          240,
+          255
+        ],
+        "actual": 0
+      }
+    ],
+    "skipped": [],
+    "lookups": [
+      {
+        "code": "PROBE",
+        "query": "wrong lamp sockets"
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "counts": {
+      "pairedPixels": 0,
+      "probesRead": 0,
+      "probesOutside": 0
+    },
+    "findings": [
+      {
+        "code": "WINDOW",
+        "layer": "paint",
+        "id": "starboard",
+        "rect": [
+          31,
+          1,
+          12,
+          10
+        ],
+        "sheet": [
+          42,
+          12
+        ]
+      },
+      {
+        "code": "COLLISION",
+        "layer": "paint",
+        "ids": [
+          "port",
+          "both"
+        ],
+        "overlap": [
+          12,
+          1,
+          1,
+          10
+        ],
+        "pixels": 10
+      },
+      {
+        "code": "GUTTER",
+        "layer": "glow",
+        "ids": [
+          "port",
+          "both"
+        ],
+        "border": 1,
+        "conflict": [
+          14,
+          0,
+          1,
+          12
+        ]
+      },
+      {
+        "code": "REGISTRATION",
+        "id": "port",
+        "paintRect": [
+          1,
+          1,
+          12,
+          10
+        ],
+        "glowRect": [
+          2,
+          1,
+          12,
+          10
+        ],
+        "paintTrim": [
+          2,
+          3
+        ],
+        "glowTrim": [
+          2,
+          3
+        ]
+      },
+      {
+        "code": "REGISTRATION",
+        "id": "both",
+        "paintRect": [
+          12,
+          1,
+          12,
+          10
+        ],
+        "glowRect": [
+          15,
+          1,
+          12,
+          10
+        ],
+        "paintTrim": [
+          2,
+          3
+        ],
+        "glowTrim": [
+          2,
+          3
+        ]
+      },
+      {
+        "code": "REGISTRATION",
+        "id": "starboard",
+        "paintRect": [
+          31,
+          1,
+          12,
+          10
+        ],
+        "glowRect": [
+          29,
+          1,
+          12,
+          10
+        ],
+        "paintTrim": [
+          2,
+          3
+        ],
+        "glowTrim": [
+          2,
+          3
+        ]
+      }
+    ],
+    "skipped": [
+      {
+        "code": "EXTRUDE",
+        "layer": "paint",
+        "id": "port",
+        "reason": "unusable crop or border"
+      },
+      {
+        "code": "EXTRUDE",
+        "layer": "paint",
+        "id": "both",
+        "reason": "unusable crop or border"
+      },
+      {
+        "code": "EXTRUDE",
+        "layer": "paint",
+        "id": "starboard",
+        "reason": "unusable crop or border"
+      },
+      {
+        "code": "EXTRUDE",
+        "layer": "glow",
+        "id": "port",
+        "reason": "unusable crop or border"
+      },
+      {
+        "code": "EXTRUDE",
+        "layer": "glow",
+        "id": "both",
+        "reason": "unusable crop or border"
+      },
+      {
+        "code": "COVERAGE",
+        "id": "port",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "PROBE",
+        "id": "port",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "COVERAGE",
+        "id": "both",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "PROBE",
+        "id": "both",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "COVERAGE",
+        "id": "starboard",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "PROBE",
+        "id": "starboard",
+        "reason": "unsafe pairing"
+      }
+    ],
+    "lookups": [
+      {
+        "code": "WINDOW",
+        "query": "atlas bounds clipped rectangles"
+      },
+      {
+        "code": "COLLISION",
+        "query": "overlap sprite interiors"
+      },
+      {
+        "code": "GUTTER",
+        "query": "padding budget independent borders"
+      },
+      {
+        "code": "REGISTRATION",
+        "query": "shared slots shuffled masks"
+      }
+    ]
+  },
+  "drift": {
+    "ok": false,
+    "counts": {
+      "pairedPixels": 120,
+      "probesRead": 2,
+      "probesOutside": 0
+    },
+    "findings": [
+      {
+        "code": "CLOCK",
+        "layer": "glow",
+        "step": 0,
+        "startMs": 0,
+        "expected": [
+          "port",
+          80
+        ],
+        "actual": [
+          "port",
+          100
+        ],
+        "expectedTotalMs": 300,
+        "actualTotalMs": 300
+      },
+      {
+        "code": "ORIGIN",
+        "layer": "glow",
+        "id": "both",
+        "expected": [
+          8,
+          12
+        ],
+        "actual": [
+          9,
+          12
+        ]
+      },
+      {
+        "code": "REGISTRATION",
+        "id": "port",
+        "paintRect": [
+          1,
+          1,
+          12,
+          10
+        ],
+        "glowRect": [
+          29,
+          1,
+          12,
+          10
+        ],
+        "paintTrim": [
+          2,
+          3
+        ],
+        "glowTrim": [
+          2,
+          3
+        ]
+      },
+      {
+        "code": "REGISTRATION",
+        "id": "starboard",
+        "paintRect": [
+          29,
+          1,
+          12,
+          10
+        ],
+        "glowRect": [
+          1,
+          1,
+          12,
+          10
+        ],
+        "paintTrim": [
+          2,
+          3
+        ],
+        "glowTrim": [
+          2,
+          3
+        ]
+      }
+    ],
+    "skipped": [
+      {
+        "code": "COVERAGE",
+        "id": "port",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "PROBE",
+        "id": "port",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "COVERAGE",
+        "id": "starboard",
+        "reason": "unsafe pairing"
+      },
+      {
+        "code": "PROBE",
+        "id": "starboard",
+        "reason": "unsafe pairing"
+      }
+    ],
+    "lookups": [
+      {
+        "code": "CLOCK",
+        "query": "animation duration compensating holds"
+      },
+      {
+        "code": "ORIGIN",
+        "query": "pivot drift trimming"
+      },
+      {
+        "code": "REGISTRATION",
+        "query": "shared slots shuffled masks"
+      }
+    ]
+  },
+  "ink": {
+    "ok": false,
+    "counts": {
+      "pairedPixels": 360,
+      "probesRead": 6,
+      "probesOutside": 0
+    },
+    "findings": [
+      {
+        "code": "EXTRUDE",
+        "layer": "paint",
+        "id": "starboard",
+        "count": 1,
+        "first": {
+          "at": [
+            41,
+            11
+          ],
+          "copyFrom": [
+            40,
+            10
+          ],
+          "actual": [
+            231,
+            69,
+            54,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "code": "COVERAGE",
+        "id": "both",
+        "count": 1,
+        "first": {
+          "at": [
+            20,
+            2
+          ],
+          "paint": 0,
+          "glow": 96
+        }
+      }
+    ],
+    "skipped": [],
+    "lookups": [
+      {
+        "code": "EXTRUDE",
+        "query": "edge extrusion corner bytes"
+      },
+      {
+        "code": "COVERAGE",
+        "query": "glow alpha outside silhouette"
+      }
+    ]
+  },
+  "fixed": {
+    "ok": true,
+    "counts": {
+      "pairedPixels": 360,
+      "probesRead": 6,
+      "probesOutside": 0
+    },
+    "findings": [],
+    "skipped": [],
+    "lookups": []
+  }
+}

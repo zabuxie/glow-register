@@ -1,0 +1,159 @@
+{
+  "node": "v24.22.3",
+  "builds": [
+    {
+      "ok": true,
+      "license": "Apache-2.0",
+      "overrides": [],
+      "confirmations": [],
+      "images": [
+        {
+          "scope": "files",
+          "sha256": "8604be4c49562ff97f69ffa42b18a75c1b293348db723f1e96f31add36f26954",
+          "stateRoot": "sha256-6e770a7176a81ee8ed92377b9c828058a217d8e68c05bffeb55c2d598f95beb8",
+          "bytes": 14924,
+          "chunks": 9
+        }
+      ],
+      "findings": []
+    },
+    {
+      "ok": true,
+      "license": "Apache-2.0",
+      "overrides": [],
+      "confirmations": [],
+      "images": [
+        {
+          "scope": "files",
+          "sha256": "8604be4c49562ff97f69ffa42b18a75c1b293348db723f1e96f31add36f26954",
+          "stateRoot": "sha256-6e770a7176a81ee8ed92377b9c828058a217d8e68c05bffeb55c2d598f95beb8",
+          "bytes": 14924,
+          "chunks": 9
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "verified": {
+    "verified": true,
+    "format": "v5-knowledge-image",
+    "version": 5,
+    "stateRoot": "sha256-6e770a7176a81ee8ed92377b9c828058a217d8e68c05bffeb55c2d598f95beb8",
+    "commitDigest": "sha256-8cd2380ae1c52701d46a830a88b48c77debe6d9ba665444866839ce58bfa2971"
+  },
+  "server": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "serverInfo": {
+      "name": "knolo",
+      "version": "0.2.4"
+    },
+    "verified": {
+      "imageId": "glow",
+      "byteSha256": "8604be4c49562ff97f69ffa42b18a75c1b293348db723f1e96f31add36f26954",
+      "stateRoot": "sha256-6e770a7176a81ee8ed92377b9c828058a217d8e68c05bffeb55c2d598f95beb8",
+      "commitDigest": "sha256-8cd2380ae1c52701d46a830a88b48c77debe6d9ba665444866839ce58bfa2971",
+      "valid": true
+    }
+  },
+  "searches": {
+    "WINDOW": {
+      "code": "WINDOW",
+      "query": "atlas bounds clipped rectangles",
+      "source": "rules/window.md",
+      "objectId": "sha256-830ccbf7bdbc5da3a1c920d45227303e0ed247bffd7c7ce00159ce9054f790cc",
+      "match": "all",
+      "receiptId": "qr_d9fbe7aec8f84ca0a343043a"
+    },
+    "COLLISION": {
+      "code": "COLLISION",
+      "query": "overlap sprite interiors",
+      "source": "rules/collision.md",
+      "objectId": "sha256-89740297843e3c6dd2f5f3c93cda232d5d3462ee169dd88d7d2482eafc8fad3a",
+      "match": "all",
+      "receiptId": "qr_7c4fa156d94540c5ac6b4c68"
+    },
+    "GUTTER": {
+      "code": "GUTTER",
+      "query": "padding budget independent borders",
+      "source": "rules/gutter.md",
+      "objectId": "sha256-22ea2096ea17700c24074240f8af02597c2ebeeaa8ea96ef059ad274c7281d0d",
+      "match": "all",
+      "receiptId": "qr_cbf1033a1c7a4944ab515af3"
+    },
+    "EXTRUDE": {
+      "code": "EXTRUDE",
+      "query": "edge extrusion corner bytes",
+      "source": "rules/extrude.md",
+      "objectId": "sha256-b6b952d55202521a64bf55fadb900e8fa94b46e596290e3b8c6fa4ea6989c46b",
+      "match": "all",
+      "receiptId": "qr_65334aa798244f0680361967"
+    },
+    "REGISTRATION": {
+      "code": "REGISTRATION",
+      "query": "shared slots shuffled masks",
+      "source": "rules/registration.md",
+      "objectId": "sha256-d8e580f41980078d558308d2264dd7ab702646142cdbb2a2e46fd77696b98da7",
+      "match": "all",
+      "receiptId": "qr_435751238f994967ac39cc51"
+    },
+    "ORIGIN": {
+      "code": "ORIGIN",
+      "query": "pivot drift trimming",
+      "source": "rules/origin.md",
+      "objectId": "sha256-43e79c4d7197e0634ba3821484ce8349d8f11c7d1edcaee217cc32d4605c1af0",
+      "match": "all",
+      "receiptId": "qr_d0ea2596a6784473a3021f8c"
+    },
+    "CLOCK": {
+      "code": "CLOCK",
+      "query": "animation duration compensating holds",
+      "source": "rules/clock.md",
+      "objectId": "sha256-691202f0ed0918792de35584f9b223081e7e22b82cce5ceecd45fad046b70f93",
+      "match": "all",
+      "receiptId": "qr_8e73a3c8922846f694cc9ffa"
+    },
+    "COVERAGE": {
+      "code": "COVERAGE",
+      "query": "glow alpha outside silhouette",
+      "source": "rules/coverage.md",
+      "objectId": "sha256-d3a8eab096e0a740944cc3e2e082d8fd45cd46bcd9a9535f9a86735a4fa59e4a",
+      "match": "all",
+      "receiptId": "qr_9faaa8d344404406bea96a2a"
+    },
+    "PROBE": {
+      "code": "PROBE",
+      "query": "wrong lamp sockets",
+      "source": "rules/probe.md",
+      "objectId": "sha256-d80c9b7581698b8b5d5df23196bbcff0b1170eda13b89195baf08ee2eee76aa6",
+      "match": "all",
+      "receiptId": "qr_6fe00ad00bd545b6abdf4fba"
+    }
+  },
+  "rejected": {
+    "modifiedImageMcp": {
+      "exit": 1,
+      "stderr": "knolo-mcp: IMAGE_INVALID: Image glow does not match its SHA-256 pin."
+    },
+    "modifiedImage_verify": {
+      "exit": 1,
+      "stderr": "knolo: Receipt bundle pack byte digest mismatch."
+    },
+    "modifiedResult_verify": {
+      "exit": 1,
+      "stderr": "knolo: Receipt bundle query result mismatch: V5 query result root mismatch."
+    },
+    "modifiedImage_cite": {
+      "exit": 1,
+      "stderr": "knolo: Receipt bundle pack byte digest mismatch. Nothing was written."
+    },
+    "modifiedResult_cite": {
+      "exit": 1,
+      "stderr": "knolo: Receipt bundle query result mismatch: V5 query result root mismatch. Nothing was written."
+    }
+  }
+}

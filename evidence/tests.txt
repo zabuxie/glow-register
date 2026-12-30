@@ -1,0 +1,41 @@
+
+> glow-register@1.0.0 test
+> node --test test/*.test.mjs
+
+✔ half-open intersection agrees with enumerated pixel sets on a 4 × 4 grid (18.452612ms)
+✔ one column in common is ten pixels and blocks affected reads (5.930988ms)
+✔ right edge is legal content but has no space for an external ring (1.57532ms)
+✔ negative origin and bottom overflow fail before sampling (1.070164ms)
+✔ one pixel of gap fails independent rings while two pixels suffice (2.332409ms)
+✔ all sides, corners and hidden RGB values matter to exact extrusion (0.948744ms)
+✔ two-pixel border checks the outer ring as well as the first (1.084895ms)
+✔ pose order in the frame table is immaterial (0.573828ms)
+✔ same rectangles with different actual PNG sizes invalidate sampling (0.796076ms)
+✔ different trims with compensated local pivots still break shared registration (2.961651ms)
+✔ source anchor accepts a negative local pivot when declared (1.457457ms)
+✔ equal loop duration does not hide unequal holds (1.141926ms)
+✔ repeated visits, missing visits and order changes are distinct (1.9219ms)
+✔ partial alpha is compared by value, not presence (0.919879ms)
+✔ probes accept both endpoints and reject one step outside (0.65813ms)
+✔ a dark probe outside the crop is an error, not a fabricated zero (0.708617ms)
+✔ mask alterations between probes can legitimately escape this limited contract (0.482442ms)
+✔ swapped and fixed differ only in the glow PNG (19.708495ms)
+✔ layout, drift and ink localize faults and report skipped checks (7.640702ms)
+✔ regenerating fixtures reproduces all manifests and decoded image bytes (33.73072ms)
+✔ all nine rules are exercised, with distinct hit IDs, matching pins and caller redaction (17.958641ms)
+✔ invalid input fails before inspection (10.64827ms)
+✔ incomplete, interlaced, oversized and damaged PNGs are refused (0.771457ms)
+✔ command exits 0 for clean, 1 for findings and 2 for errors (350.006653ms)
+✔ live CLI routes a real finding to the pinned MCP object (1119.994505ms)
+✔ independent pixel reading contradicts a false claim despite valid CLI verification (403.178652ms)
+✔ the saved report agrees with a fresh inspection of every fixture (5.124322ms)
+✔ the viewer embeds exactly the shipped PNGs (1.35444ms)
+✔ Box exports a separate pinned pack and refuses to overwrite it (1532.058635ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3821.305669

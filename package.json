@@ -1,0 +1,34 @@
+{
+  "name": "glow-register",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local preflight and Knolo V5 field guide for paired color and glow sprite sheets",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "fixtures": "node tools/fixtures.mjs",
+    "demo": "node tools/demo.mjs",
+    "check": "node src/cli.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node tools/knolo.mjs verify",
+    "smoke": "node tools/knolo.mjs smoke",
+    "capture": "node tools/knolo.mjs capture && node tools/report.mjs",
+    "build": "node tools/knolo.mjs build",
+    "witness": "node tools/witness.mjs",
+    "review": "node tools/review.mjs",
+    "export-pack": "node tools/knolo.mjs export-pack"
+  },
+  "dependencies": {
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

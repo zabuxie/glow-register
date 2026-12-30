@@ -1,0 +1,52 @@
+{
+  "receiptId": "qr_6fe00ad00bd545b6abdf4fba",
+  "lookupVerified": true,
+  "row": 5,
+  "columns": [
+    4,
+    9,
+    18,
+    23,
+    32,
+    37
+  ],
+  "target": [
+    255,
+    0,
+    255,
+    255,
+    0,
+    255
+  ],
+  "swapped": {
+    "samples": [
+      0,
+      255,
+      255,
+      255,
+      255,
+      0
+    ],
+    "wrong": [
+      4,
+      9,
+      32,
+      37
+    ],
+    "litPixels": 16
+  },
+  "fixed": {
+    "samples": [
+      255,
+      0,
+      255,
+      255,
+      0,
+      255
+    ],
+    "wrong": [],
+    "litPixels": 16
+  },
+  "falseClaim": "All six socket samples in swapped match the brief",
+  "claimHolds": false
+}

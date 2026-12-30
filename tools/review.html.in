@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Glow Register · Socket inspection</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f7f3e9; color:#192c31; font:17px/1.5 system-ui,sans-serif }
+main { max-width:1040px; margin:0 auto; padding:28px 36px 38px }
+header, .strip, .controls, footer { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { border-bottom:2px solid; padding-bottom:12px }
+header, .tag, .stamp, small, button, .value, footer { font:600 13px/1.45 ui-monospace,monospace }
+header, .tag, .stamp { text-transform:uppercase; letter-spacing:.09em }
+header b { display:flex; align-items:center; gap:10px }
+header i { background:#17363c; display:inline-block; padding:5px; line-height:0 }
+header i:before, header i:after { content:''; display:inline-block; width:9px; height:9px; background:#ffb345 }
+header i:after { margin-left:5px; background:#6f8486 }
+h1 { font:normal clamp(40px,5.3vw,70px)/1.04 Georgia,serif; margin:30px 0 10px; letter-spacing:-.045em }
+p { margin:8px 0 20px; max-width:72ch }
+.controls { margin:24px 0 12px }
+button { color:inherit; border:1px solid #192c31; background:none; cursor:pointer; padding:9px 13px }
+button:hover { background:#e5e4d8 }
+button[aria-pressed=true] { color:#fff; background:#192c31 }
+button:focus-visible { outline:3px solid #b45516; outline-offset:3px }
+.tabs { display:flex }
+.tabs button+button { border-left:none }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+.strip { padding:11px 0; border-top:1px solid }
+.stamp { color:#a33e25 }
+#after .stamp { color:#126453 }
+.sheet { position:relative; background:#dae1db }
+canvas { width:100%; aspect-ratio:3.5; height:auto; image-rendering:pixelated; display:block }
+.focus { position:absolute; inset:0 auto 0 0; width:33.33333%; box-shadow:inset 0 0 0 3px #192c31 }
+body.mask .sheet { background:#273543 }
+body.mask .focus { box-shadow:inset 0 0 0 3px #7cbfba }
+h2 { font:normal 31px/1.1 Georgia,serif; margin:26px 0 8px }
+label { font-size:15px; font-weight:600 }
+input { width:17px; height:17px; vertical-align:-3px; accent-color:#192c31 }
+table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums }
+th { font-size:14px }
+th,td { padding:9px 3px; border-bottom:1px solid #b4b8ad }
+td.bad { color:#a33e25; font-weight:700 }
+td.good { color:#126453 }
+#verdict { margin:12px 0 22px; font-size:16px }
+details { border-top:1px solid; padding:12px 0; font-size:15px }
+details p { margin-bottom:10px }
+summary { cursor:pointer; font-weight:600 }
+a { color:#126453 }
+footer { border-top:1px solid #192c31; padding-top:12px; color:#405659 }
+@media(max-width:690px) {
+ main { padding:18px 16px } .compare { grid-template-columns:1fr; gap:12px }
+ header, .tag, .stamp, button, footer { font-size:11px }
+ .controls { flex-wrap:wrap; margin-top:16px } .tabs { width:100% }
+ button { flex:auto; padding:9px 4px } h1 { margin-top:18px } p { font-size:15px }
+ td,th { font-size:13px } footer { flex-wrap:wrap } h2 { font-size:24px }
+}
+</style>
+<main>
+<header><b><i aria-hidden="true"></i>Glow Register</b><span>Atlas inspection / 01</span></header>
+<h1>Which lamp is lit?</h1>
+<p>The paint sheet and timing are identical. Both masks light <strong id="count">…</strong> pixels, but one export swaps port and starboard. Pick a pose to inspect the two sockets.</p>
+<div class="controls">
+<div class="tabs" role="group" aria-label="Pose and hold duration">
+<button aria-pressed="true">Port · 80 ms</button>
+<button aria-pressed="false">Both · 120 ms</button>
+<button aria-pressed="false">Starboard · 100 ms</button>
+</div>
+<label><input id="mask" type="checkbox"> Mask only</label>
+</div>
+<div class="compare">
+<section id="before">
+<div class="strip"><span class="tag">Before / swapped</span><span class="stamp"></span></div>
+<div class="sheet"><canvas width="42" height="12" aria-label="Swapped atlas"></canvas><div class="focus"></div></div>
+</section>
+<section id="after">
+<div class="strip"><span class="tag">After / fixed</span><span class="stamp"></span></div>
+<div class="sheet"><canvas width="42" height="12" aria-label="Corrected atlas"></canvas><div class="focus"></div></div>
+</section>
+</div>
+<div aria-live="polite">
+<h2 id="heading">Reading PNGs…</h2>
+<table>
+<thead><tr><th>Atlas pixel</th><th>Target α</th><th>Before</th><th>After</th></tr></thead>
+<tbody id="readings"></tbody>
+</table>
+<p id="verdict"></p>
+</div>
+<details><summary>How to reproduce the reading</summary>
+<p>This page decodes embedded copies of the two 42 × 12 masks in your browser. On row 5, compare the alpha bytes at x = 4, 9, 18, 23, 32 and 37 with the intended sequence of 255, 0, 255, 255, 0 and 255. These are the exact targets for this artwork. The general checker accepts the brief’s ranges.</p>
+<p>To repair the swapped export, stamp each mask into the matching paint slot by stable pose ID. Keep the existing UV rectangles. Inspect the <a href="rules/probe.md">probe rule</a> and run <code>npm run witness</code> for a second reading. The <a href="evidence/probe.verify.json">saved verification</a> covers a Knolo rule lookup. The PNGs are checked separately.</p>
+</details>
+<footer><span>42 × 12 px / RGBA8 / 1 px border</span><span>Offline fixture viewer · Apache-2.0</span></footer>
+<noscript>Enable JavaScript locally or run npm run witness.</noscript>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const pngs = /*PNG_DATA*/;
+const targets = [255,0,255,255,0,255], xs = [4,9,18,23,32,37];
+const poses = ['Port','Both','Starboard'];
+const labels = ['Left','Right'];
+const buttons = [...document.querySelectorAll('button')];
+const images = {};
+const samples = {};
+let pose = 0;
+async function start() {
+  for (const name of ['paint','before','after']) {
+    const img = new Image();
+    img.src = pngs[name];
+    await img.decode();
+    images[name] = img;
+    if (name === 'paint') continue;
+    const canvas = $('#' + name + ' canvas');
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(img,0,0);
+    const data = ctx.getImageData(0,0,42,12).data;
+    const alpha = data.filter((v,i) => i%4 === 3);
+    samples[name] = xs.map(x => alpha[5*42+x]);
+    const count = alpha.filter(v => v>0).length;
+    if (name === 'before') $('#count').textContent = count;
+    else if (Number($('#count').textContent) !== count) throw new Error('Mask counts differ');
+    const n = samples[name].filter((v,i) => v !== targets[i]).length;
+    $('#' + name + ' .stamp').textContent = n + ' / 6 wrong';
+  }
+  buttons.forEach((button,i) => button.onclick = () => { pose = i; render(); });
+  $('#mask').onchange = render;
+  render();
+}
+function render() {
+  buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === pose)));
+  const mask = $('#mask').checked;
+  document.body.classList.toggle('mask',mask);
+  for (const name of ['before','after']) {
+    const ctx = $('#' + name + ' canvas').getContext('2d');
+    ctx.clearRect(0,0,42,12);
+    if (!mask) ctx.drawImage(images.paint,0,0);
+    ctx.drawImage(images[name],0,0);
+    $('#' + name + ' .focus').style.left = (pose * 100/3) + '%';
+  }
+  $('#heading').textContent = poses[pose] + ' / mask alpha';
+  $('#readings').replaceChildren();
+  for (let index = 0; index < 2; index++) {
+    const i = 2 * pose + index;
+    const row = $('#readings').insertRow();
+    row.insertCell().textContent = labels[index] + ' (' + xs[i] + ', 5)';
+    row.insertCell().textContent = targets[i];
+    for (const name of ['before','after']) {
+      const v = samples[name][i], cell = row.insertCell();
+      cell.className = v === targets[i] ? 'good' : 'bad';
+      cell.textContent = v + (v === targets[i] ? ' ✓' : ' ×');
+    }
+  }
+  $('#verdict').textContent = [
+    'The first pose should light the left socket. The swapped mask lights the right one.',
+    'Both exports agree here. A check of this pose alone would miss the fault.',
+    'The last pose should light the right socket. The swapped mask still points left.'
+  ][pose];
+}
+start().catch(error => { $('#heading').textContent = 'Cannot read the fixture. ' + error.message; });
+</script>
+</html>
